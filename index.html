@@ -45,19 +45,19 @@
   a{ color:inherit; }
   button{ font-family:inherit; }
   ::selection{ background: var(--gold); color:var(--paper); }
- 
+
   /* focus */
   button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible{
     outline:3px solid var(--gold); outline-offset:2px; border-radius:4px;
   }
- 
+
   @media (prefers-reduced-motion: no-preference){
     .tag-card{ transition: transform .25s ease, box-shadow .25s ease; }
     .btn{ transition: transform .15s ease, background .15s ease, border-color .15s ease; }
     .fade-in{ animation: fadeIn .4s ease both; }
   }
   @keyframes fadeIn{ from{ opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;} }
- 
+
   /* buttons */
   .btn{
     font-weight:600; font-size:15px; padding:13px 24px; border-radius:999px;
@@ -72,7 +72,7 @@
   .btn[disabled]{ opacity:.5; cursor:not-allowed; }
   .btn-rose{ border-color:var(--rose); color:var(--rose); }
   .btn-rose:hover{ background:rgba(196,118,122,0.08); }
- 
+
   input[type=text], input[type=url], input[type=number], textarea{
     width:100%; font-family:'IBM Plex Sans'; font-size:15px; color:var(--ink);
     background:var(--paper-card); border:1.5px solid var(--line); border-radius:10px;
@@ -82,22 +82,22 @@
   .field{ margin-bottom:16px; }
   .hint{ font-size:12px; color:var(--ink-soft); margin-top:5px; }
   .error-text{ color:var(--rose); font-size:13px; font-weight:600; margin-top:8px; }
- 
+
   .code-chip{
     font-family:'IBM Plex Mono', monospace; font-weight:500; letter-spacing:.06em;
     background:var(--paper-card); border:1.5px dashed var(--line); border-radius:9px;
     padding:8px 12px; display:inline-flex; align-items:center; gap:10px; font-size:14px;
   }
- 
+
   /* ---------- landing ---------- */
   .hero{ text-align:center; padding:30px 0 10px; }
   .hero .ribbon{ margin:0 auto 6px; display:block; }
   .hero h1{ font-size:clamp(34px,5vw,52px); color:var(--plum); }
   .hero p{ color:var(--ink-soft); font-size:16px; max-width:480px; margin:14px auto 0; }
- 
+
   .choice-grid{ display:grid; grid-template-columns:1fr 1fr; gap:26px; max-width:720px; margin:44px auto 0; }
   @media (max-width:560px){ .choice-grid{ grid-template-columns:1fr; } }
- 
+
   .choice-card{
     text-align:left; cursor:pointer; border:none; background:var(--paper-card);
     padding:26px 24px 22px 40px; border-radius:2px;
@@ -110,7 +110,7 @@
   .choice-card .icon{ font-size:26px; }
   .choice-card h3{ font-size:20px; font-style:italic; color:var(--plum); margin:10px 0 6px; }
   .choice-card p{ font-size:13.5px; color:var(--ink-soft); margin:0; line-height:1.5; }
- 
+
   /* ---------- tag card signature element ---------- */
   .tag-card{
     position:relative; background:var(--paper-card);
@@ -149,7 +149,7 @@
   .tag-card:hover .tag-actions{ opacity:1; }
   .tag-actions button{ background:var(--paper); border:1px solid var(--line); border-radius:7px; width:28px; height:28px; cursor:pointer; font-size:13px; }
   .tag-actions button:hover{ border-color:var(--plum); }
- 
+
   .tag-add{
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
     min-height:170px; cursor:pointer; background:transparent; border:2px dashed var(--line);
@@ -157,7 +157,7 @@
   }
   .tag-add:hover{ border-color:var(--gold); color:var(--plum); }
   .tag-add .plus{ font-size:26px; color:var(--gold); }
- 
+
   .reserve-btn{
     width:100%; margin-top:10px; padding:10px 12px; border-radius:8px; border:1.5px solid var(--rose);
     background:rgba(196,118,122,.08); color:var(--rose); font-weight:600; font-size:13.5px; cursor:pointer;
@@ -169,11 +169,11 @@
   .reserve-form{ margin-top:10px; display:flex; flex-direction:column; gap:8px; }
   .reserve-form input{ padding:8px 10px; font-size:13px; }
   .reserve-form .row{ display:flex; gap:8px; }
- 
+
   /* ---------- grid ---------- */
   .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:40px 22px; padding:10px 6px 40px; }
   @media (max-width:480px){ .grid{ grid-template-columns:1fr; gap:34px; } }
- 
+
   /* ---------- header of dashboards ---------- */
   .dash-header{ display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap; padding-top:6px; }
   .dash-header h1{ font-size:clamp(28px,4vw,38px); color:var(--plum); }
@@ -181,7 +181,7 @@
   .dash-top-actions{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
   .back-link{ font-size:13px; color:var(--ink-soft); background:none; border:none; cursor:pointer; padding:0 0 14px; text-decoration:underline; }
   .back-link:hover{ color:var(--plum); }
- 
+
   /* ---------- forms / cards ---------- */
   .panel{
     max-width:460px; margin:36px auto 0; background:var(--paper-card); border-radius:16px;
@@ -191,35 +191,35 @@
   .mode-toggle{ display:flex; gap:6px; background:var(--paper); border-radius:999px; padding:4px; margin-bottom:20px; }
   .mode-toggle button{ flex:1; border:none; background:none; padding:9px 8px; border-radius:999px; font-size:13px; font-weight:600; color:var(--ink-soft); cursor:pointer; }
   .mode-toggle button.active{ background:var(--plum); color:var(--paper); }
- 
+
   .stars-input{ display:flex; gap:6px; }
   .stars-input button{ background:none; border:none; font-size:22px; color:var(--line); cursor:pointer; padding:0; }
   .stars-input button.on{ color:var(--gold); }
- 
+
   /* ---------- modal ---------- */
   .modal-overlay{ position:fixed; inset:0; background:rgba(43,35,32,.42); display:flex; align-items:center; justify-content:center; padding:20px; z-index:50; }
   .modal{ background:var(--paper-card); border-radius:16px; max-width:480px; width:100%; padding:28px 26px; box-shadow:0 20px 50px rgba(0,0,0,.25); max-height:88vh; overflow:auto; }
   .modal h2{ font-size:22px; font-style:italic; color:var(--plum); margin-bottom:16px; }
   .modal-actions{ display:flex; justify-content:flex-end; gap:10px; margin-top:8px; }
- 
+
   .alert{ border-radius:12px; padding:14px 16px; font-size:13.5px; line-height:1.5; margin-bottom:14px; }
   .alert-rose{ background:rgba(196,118,122,.12); color:#7a3236; border:1px solid rgba(196,118,122,.3); }
   .alert-sage{ background:rgba(124,139,111,.14); color:#41492f; border:1px solid rgba(124,139,111,.3); }
- 
+
   .empty-state{ text-align:center; padding:50px 20px; color:var(--ink-soft); }
   .empty-state .display{ font-size:20px; color:var(--plum); display:block; margin-bottom:8px; }
- 
+
   .footer-note{ text-align:center; color:var(--ink-soft); font-size:12px; margin-top:50px; opacity:.8; }
 </style>
 </head>
 <body>
 <div id="root"></div>
- 
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
 (function(){
   "use strict";
- 
+
   /* ---------------- utils ---------------- */
   function esc(str){
     return String(str ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -265,40 +265,45 @@
     }
     if(btn){ const old = btn.textContent; btn.textContent = 'Скопировано ✓'; setTimeout(()=>{ btn.textContent = old; }, 1500); }
   }
- 
+
   /* ---------------- storage layer (Supabase) ---------------- */
   // Заполните эти два значения данными вашего проекта Supabase (см. инструкцию):
   const SUPABASE_URL = 'https://ouyfcsaxavvohnbrxbzg.supabase.co';
   const SUPABASE_ANON_KEY = 'sb_publishable_j6VwfG-f2cxjM9Xu1N1LFg_vjbYwavJ';
- 
+
   const CONFIG_MISSING = SUPABASE_URL.indexOf('http') !== 0 || !SUPABASE_ANON_KEY || SUPABASE_ANON_KEY.indexOf('ВАШ_') === 0;
   const sb = CONFIG_MISSING ? null : window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
- 
+
   function metaFromRow(row){
     if(!row) return null;
     return { title: row.title, ownerName: row.owner_name, guestCode: row.guest_code, showReservations: !!row.show_reservations, createdAt: row.created_at };
   }
- 
+
   const store = {
     async getItems(ownerCode){
       try{
-        const { data } = await sb.from('wishlists').select('items').eq('owner_code', ownerCode).maybeSingle();
+        const { data, error } = await sb.from('wishlists').select('items').eq('owner_code', ownerCode).maybeSingle();
+        if(error){ console.error('[wishlist] getItems error:', error); return []; }
         return data ? (data.items || []) : [];
-      }catch(e){ return []; }
+      }catch(e){ console.error('[wishlist] getItems exception:', e); return []; }
     },
     async setItems(ownerCode, items){
-      try{ await sb.from('wishlists').update({ items }).eq('owner_code', ownerCode); return true; }
-      catch(e){ return false; }
+      try{
+        const { error } = await sb.from('wishlists').update({ items }).eq('owner_code', ownerCode);
+        if(error){ console.error('[wishlist] setItems error:', error); return false; }
+        return true;
+      }catch(e){ console.error('[wishlist] setItems exception:', e); return false; }
     },
     async getMeta(ownerCode){
       try{
-        const { data } = await sb.from('wishlists').select('title, owner_name, guest_code, show_reservations, created_at').eq('owner_code', ownerCode).maybeSingle();
+        const { data, error } = await sb.from('wishlists').select('title, owner_name, guest_code, show_reservations, created_at').eq('owner_code', ownerCode).maybeSingle();
+        if(error){ console.error('[wishlist] getMeta error:', error); return null; }
         return metaFromRow(data);
-      }catch(e){ return null; }
+      }catch(e){ console.error('[wishlist] getMeta exception:', e); return null; }
     },
     async setMeta(ownerCode, meta){
       try{
-        await sb.from('wishlists').upsert({
+        const { error } = await sb.from('wishlists').upsert({
           owner_code: ownerCode,
           title: meta.title || '',
           owner_name: meta.ownerName || '',
@@ -307,8 +312,9 @@
           items: [],
           reservations: {}
         }, { onConflict: 'owner_code', ignoreDuplicates: true });
+        if(error){ console.error('[wishlist] setMeta error:', error); return false; }
         return true;
-      }catch(e){ return false; }
+      }catch(e){ console.error('[wishlist] setMeta exception:', e); return false; }
     },
     async updateMeta(ownerCode, patch){
       try{
@@ -316,19 +322,24 @@
         if('title' in patch) dbPatch.title = patch.title;
         if('ownerName' in patch) dbPatch.owner_name = patch.ownerName;
         if('showReservations' in patch) dbPatch.show_reservations = patch.showReservations;
-        await sb.from('wishlists').update(dbPatch).eq('owner_code', ownerCode);
+        const { error } = await sb.from('wishlists').update(dbPatch).eq('owner_code', ownerCode);
+        if(error){ console.error('[wishlist] updateMeta error:', error); return false; }
         return true;
-      }catch(e){ return false; }
+      }catch(e){ console.error('[wishlist] updateMeta exception:', e); return false; }
     },
     async getReservations(ownerCode){
       try{
-        const { data } = await sb.from('wishlists').select('reservations').eq('owner_code', ownerCode).maybeSingle();
+        const { data, error } = await sb.from('wishlists').select('reservations').eq('owner_code', ownerCode).maybeSingle();
+        if(error){ console.error('[wishlist] getReservations error:', error); return {}; }
         return data ? (data.reservations || {}) : {};
-      }catch(e){ return {}; }
+      }catch(e){ console.error('[wishlist] getReservations exception:', e); return {}; }
     },
     async setReservations(ownerCode, obj){
-      try{ await sb.from('wishlists').update({ reservations: obj }).eq('owner_code', ownerCode); return true; }
-      catch(e){ return false; }
+      try{
+        const { error } = await sb.from('wishlists').update({ reservations: obj }).eq('owner_code', ownerCode);
+        if(error){ console.error('[wishlist] setReservations error:', error); return false; }
+        return true;
+      }catch(e){ console.error('[wishlist] setReservations exception:', e); return false; }
     },
     async setGuestMap(guestCode, ownerCode){
       // Гостевой код уже сохранён вместе со списком в setMeta — здесь ничего делать не нужно.
@@ -336,12 +347,13 @@
     },
     async resolveGuestCode(guestCode){
       try{
-        const { data } = await sb.from('wishlists').select('owner_code').eq('guest_code', guestCode).maybeSingle();
+        const { data, error } = await sb.from('wishlists').select('owner_code').eq('guest_code', guestCode).maybeSingle();
+        if(error){ console.error('[wishlist] resolveGuestCode error:', error); return null; }
         return data ? { ownerCode: data.owner_code } : null;
-      }catch(e){ return null; }
+      }catch(e){ console.error('[wishlist] resolveGuestCode exception:', e); return null; }
     }
   };
- 
+
   /* ---------------- app state ---------------- */
   const root = document.getElementById('root');
   let DEVICE_TOKEN = null; // identifies "this guest" so only they (or the owner) can cancel their own reservation
@@ -364,7 +376,7 @@
     formError: '',
     modalPhotoData: ''          // base64 (or external URL for preset items) of the photo currently in the add/edit modal
   };
- 
+
   /* ---------------- photo compression ---------------- */
   function compressImage(file){
     return new Promise((resolve, reject) => {
@@ -403,13 +415,13 @@
     }
     return `<div style="width:120px;height:90px;border-radius:8px;background:var(--paper);border:1.5px dashed var(--line);display:flex;align-items:center;justify-content:center;font-size:24px;">🖼️</div>`;
   }
- 
+
   /* ---------------- preset seed data: «День рождения Дениски» ---------------- */
   const PRESET_OWNER_CODE = 'ALENADENISKA01';
   const PRESET_GUEST_CODE = 'ДЕНИСКА-100';
   const PRESET_TITLE = 'День рождения Дениски';
   const PRESET_OWNER_NAME = 'Алёна';
- 
+
   function ozonItem(id, code, n){
     return { id, title: 'Товар с Ozon №'+n+' (уточните название и цену)', description:'', link:'https://ozon.ru/t/'+code, image:'', price:'', priority:2, createdAt: Date.now() };
   }
@@ -421,10 +433,10 @@
     items.push({ id:'preset-dm-1', title:'Конструктор Attivio «Вертолёт и мотоцикл»', description:'', link:'https://www.detmir.ru/product/index/id/6555695/', image:'https://catalog-cdn.detmir.st/media/0fkQ0hjy-QJRbcy55i8Z4HbvtNI9drEFs8bQn27fetQ=.webp?preset=site_product_gallery_r450', price:'600 ₽', priority:2, createdAt: Date.now() });
     items.push({ id:'preset-dm-2', title:'Конструктор BabyGo «Лев»', description:'', link:'https://www.detmir.ru/product/index/id/6261288/', image:'https://catalog-cdn.detmir.st/media/FBI1bBrbfmb_zGZi5Nh6x7iywBkpQpzSXUzSjnDqoyY=.webp?preset=site_product_gallery_r450', price:'200 ₽', priority:2, createdAt: Date.now() });
     items.push({ id:'preset-dm-3', title:'Конструктор BabyGo «Тигр»', description:'', link:'https://www.detmir.ru/product/index/id/6261289/', image:'https://catalog-cdn.detmir.st/media/4E_fvJqvqjQdM0udlZZXt6X7dLmQF-7Kh0mDK5P9BiM=.webp?preset=site_product_gallery_r450', price:'200 ₽', priority:2, createdAt: Date.now() });
- 
+
     const ozonCodes = ['91d4ZNd','LnqJBsF','OL8XCD2','VaXEZnf','zMHYaMk','jQRMU3S','JmbvFfO','c0Ndhkj','28pIfLZ','3hrq5mU','Qi9tnjA','jQRMHFe','AFvle2M','hol4T3A','3hrqgBV','hol4Znc','7WhnT3D','C6tmcrd'];
     ozonCodes.forEach((code,i) => items.push(ozonItem('preset-ozon-'+i, code, i+1)));
- 
+
     const wbUrls = [
       'https://www.wildberries.ru/catalog/314312512/detail.aspx?size=474600978',
       'https://www.wildberries.ru/catalog/200049982/detail.aspx?size=323501567',
@@ -449,13 +461,19 @@
       meta = { ...meta, showReservations: true };
       await store.updateMeta(PRESET_OWNER_CODE, { showReservations: true });
     }
-    const items = await store.getItems(PRESET_OWNER_CODE);
+    let items = await store.getItems(PRESET_OWNER_CODE);
+    if(!items || items.length === 0){
+      // самовосстановление: список уже создан, но товары почему-то не записались
+      // (например, из-за временно неверно настроенного подключения к Supabase) — досеваем заново
+      await store.setItems(PRESET_OWNER_CODE, presetItemsSeed());
+      items = await store.getItems(PRESET_OWNER_CODE);
+    }
     const reservations = await store.getReservations(PRESET_OWNER_CODE);
     setState({ busy:false, view:'ownerDash', ownerCode:PRESET_OWNER_CODE, guestCode: meta.guestCode, title: meta.title, ownerName: meta.ownerName, showReservations: true, items, reservations });
   }
- 
+
   function setState(patch){ Object.assign(S, patch); render(); }
- 
+
   /* ---------------- icons ---------------- */
   const RIBBON_SVG = `<svg class="ribbon" width="54" height="46" viewBox="0 0 54 46" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M27 14 C18 2, 4 4, 8 16 C11 25, 22 22, 27 14Z" fill="#C4767A" opacity="0.85"/>
@@ -463,7 +481,7 @@
     <circle cx="27" cy="15" r="5" fill="#C9A24B"/>
     <path d="M27 19 L21 44 M27 19 L33 44" stroke="#4A2545" stroke-width="2.4" stroke-linecap="round"/>
   </svg>`;
- 
+
   /* ---------------- render dispatcher ---------------- */
   function render(){
     if(CONFIG_MISSING) return root.innerHTML = tplSetupNeeded();
@@ -497,7 +515,7 @@
   function afterGuestRender(){
     if(S.modal) mountModal();
   }
- 
+
   /* ---------------- templates ---------------- */
   function tplLanding(){
     const remembered = getRememberedOwnerLists();
@@ -539,7 +557,7 @@
       </div>` : ''}
     </div>`;
   }
- 
+
   function tplCreate(){
     return `
     <div class="wrap fade-in">
@@ -569,7 +587,7 @@
       </div>
     </div>`;
   }
- 
+
   function tplEnter(){
     return `
     <div class="wrap fade-in">
@@ -591,7 +609,7 @@
       </div>
     </div>`;
   }
- 
+
   function tplOwnerDash(){
     const items = S.items || [];
     const res = S.showReservations ? (S.reservations || {}) : null;
@@ -618,7 +636,7 @@
       <p class="footer-note">Код гостей: <b>${esc(S.guestCode || '—')}</b> — отправьте его тем, кто дарит подарки.</p>
     </div>`;
   }
- 
+
   function renderOwnerCard(item, reservation){
     const rot = hashRot(item.id);
     const img = imgSrc(item.image);
@@ -645,7 +663,7 @@
         </div>` : ''}
     </div>`;
   }
- 
+
   function tplGuestDash(){
     const items = S.items || [];
     const res = S.reservations || {};
@@ -671,7 +689,7 @@
       </div>`}
     </div>`;
   }
- 
+
   function renderGuestCard(item, reservation){
     const rot = hashRot(item.id);
     const img = imgSrc(item.image);
@@ -711,14 +729,14 @@
       ${reserveBlock}
     </div>`;
   }
- 
+
   function wordItems(n){
     const mod10 = n % 10, mod100 = n % 100;
     if(mod10===1 && mod100!==11) return 'желание';
     if([2,3,4].includes(mod10) && ![12,13,14].includes(mod100)) return 'желания';
     return 'желаний';
   }
- 
+
   /* ---------------- modal templates ---------------- */
   function mountModal(){
     const overlay = document.createElement('div');
@@ -832,7 +850,7 @@
     });
   }
   function closeModal(){ setState({ modal:null, formError:'', formStars:0, modalPhotoData:'' }); }
- 
+
   /* ---------------- actions ---------------- */
   /* ---------------- remember owner lists on this device ---------------- */
   const REMEMBER_KEY = 'wishlist_owned_lists_v1';
@@ -861,7 +879,7 @@
     const items = await store.getItems(ownerCode);
     setState({ busy:false, view:'ownerDash', ownerCode, guestCode: meta.guestCode, title: meta.title, ownerName: meta.ownerName, items });
   }
- 
+
   async function handleCreate(){
     const title = document.getElementById('f-title').value.trim();
     const ownerName = document.getElementById('f-name').value.trim();
@@ -885,7 +903,7 @@
       view:'ownerDash', modal:{ type:'success', ownerCode, guestCode, title }
     });
   }
- 
+
   async function handleEnter(){
     const code = document.getElementById('f-code').value.trim().toUpperCase();
     if(!code){ setState({ error:'Введите код.' }); return; }
@@ -906,7 +924,7 @@
       setState({ busy:false, view:'guestDash', ownerCode:map.ownerCode, guestCode:code, title: meta?.title || '', ownerName: meta?.ownerName || '', items, reservations });
     }
   }
- 
+
   async function handleSubmitItem(editingId){
     const title = document.getElementById('m-title').value.trim();
     if(!title){ setState({ formError:'Дайте название желанию.' }); return; }
@@ -916,7 +934,7 @@
     const price = document.getElementById('m-price').value.trim();
     const starsEl = document.getElementById('m-stars');
     const priority = starsEl.querySelectorAll('button.on').length;
- 
+
     let items = S.items.slice();
     if(editingId){
       items = items.map(it => it.id===editingId ? {...it, title, description, link, image, price, priority} : it);
@@ -926,14 +944,14 @@
     setState({ items, modal:null, formError:'', formStars:0, modalPhotoData:'' });
     await store.setItems(S.ownerCode, items);
   }
- 
+
   async function handleDeleteItem(id){
     if(!confirm('Удалить это желание из списка?')) return;
     const items = S.items.filter(it => it.id !== id);
     setState({ items });
     await store.setItems(S.ownerCode, items);
   }
- 
+
   async function handleReserveConfirm(id){
     const input = document.getElementById('reserve-name-'+id);
     const name = input ? input.value.trim() : '';
@@ -942,7 +960,7 @@
     setState({ reservations: res, reservingId:null, reserveNameDraft:'' });
     await store.setReservations(S.ownerCode, res);
   }
- 
+
   async function handleUnreserve(id){
     const res = {...(S.reservations||{})};
     const entry = res[id];
@@ -954,7 +972,7 @@
     setState({ reservations: res });
     await store.setReservations(S.ownerCode, res);
   }
- 
+
   async function handleRefreshOwner(){
     const items = await store.getItems(S.ownerCode);
     const reservations = S.showReservations ? await store.getReservations(S.ownerCode) : null;
@@ -965,7 +983,7 @@
     const reservations = await store.getReservations(S.ownerCode);
     setState({ items, reservations });
   }
- 
+
   /* ---------------- event delegation ---------------- */
   root.addEventListener('click', async function(e){
     const starBtn = e.target.closest('[data-star]');
@@ -977,11 +995,11 @@
       S.formStars = newVal;
       return;
     }
- 
+
     const btn = e.target.closest('[data-action]');
     if(!btn) return;
     const action = btn.getAttribute('data-action');
- 
+
     if(action === 'go-create') return setState({ view:'create', formError:'' });
     if(action === 'go-enter') return setState({ view:'enter', error:'' });
     if(action === 'go-landing') return setState({ view:'landing', modal:null, error:'', formError:'' });
@@ -989,7 +1007,7 @@
     if(action === 'mode-guest') return setState({ enterMode:'guest' });
     if(action === 'mode-owner') return setState({ enterMode:'owner' });
     if(action === 'submit-enter') return handleEnter();
- 
+
     if(action === 'open-preset') return openPreset();
     if(action === 'open-remembered') return openRememberedOwner(btn.getAttribute('data-code'));
     if(action === 'forget-remembered'){ forgetOwnerList(btn.getAttribute('data-code')); return render(); }
@@ -1005,15 +1023,15 @@
     if(action === 'reveal-codes') return setState({ modal:{ type:'codes' } });
     if(action === 'refresh-owner') return handleRefreshOwner();
     if(action === 'refresh-guest') return handleRefreshGuest();
- 
+
     if(action === 'reserve-start') return setState({ reservingId: btn.getAttribute('data-id'), reserveNameDraft:'' });
     if(action === 'reserve-cancel') return setState({ reservingId:null, reserveNameDraft:'' });
     if(action === 'reserve-confirm') return handleReserveConfirm(btn.getAttribute('data-id'));
     if(action === 'unreserve') return handleUnreserve(btn.getAttribute('data-id'));
- 
+
     if(action === 'copy-code') return copyText(btn.getAttribute('data-code'), btn);
   });
- 
+
   function initDeviceToken(){
     try{
       let t = localStorage.getItem('wishlist_device_token');
@@ -1021,7 +1039,7 @@
       DEVICE_TOKEN = t;
     }catch(e){ DEVICE_TOKEN = uid(); }
   }
- 
+
   initDeviceToken();
   render();
 })();
