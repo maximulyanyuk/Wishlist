@@ -268,8 +268,8 @@
  
   /* ---------------- storage layer (Supabase) ---------------- */
   // Заполните эти два значения данными вашего проекта Supabase (см. инструкцию):
-  const SUPABASE_URL = 'ВАШ_SUPABASE_URL';
-  const SUPABASE_ANON_KEY = 'ВАШ_SUPABASE_ANON_KEY';
+  const SUPABASE_URL = 'https://ouyfcsaxavvohnbrxbzg.supabase.co/rest/v1/';
+  const SUPABASE_ANON_KEY = 'sb_publishable_j6VwfG-f2cxjM9Xu1N1LFg_vjbYwavJ';
  
   const CONFIG_MISSING = SUPABASE_URL.indexOf('http') !== 0 || !SUPABASE_ANON_KEY || SUPABASE_ANON_KEY.indexOf('ВАШ_') === 0;
   const sb = CONFIG_MISSING ? null : window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
