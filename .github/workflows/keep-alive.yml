@@ -1,0 +1,20 @@
+name: Keep Supabase awake
+
+# Пингует базу данных дважды в неделю, чтобы бесплатный проект Supabase
+# не приостанавливался из-за 7 дней бездействия.
+
+on:
+  schedule:
+    - cron: '0 6 * * 1,4'   # каждый понедельник и четверг в 06:00 UTC
+  workflow_dispatch:         # + можно запустить вручную кнопкой в GitHub
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase REST API
+        run: |
+          curl -sS "${{ secrets.SUPABASE_URL }}/rest/v1/wishlists?select=owner_code&limit=1" \
+            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -o /dev/null -w "HTTP %{http_code}\n"
