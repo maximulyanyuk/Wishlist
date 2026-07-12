@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Список желаний</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600;1,9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF6EE;
+    --paper-card:#FFFDF9;
+    --ink:#2B2320;
+    --ink-soft:#6b5f57;
+    --plum:#4A2545;
+    --plum-light:#6F3C69;
+    --sage:#7C8B6F;
+    --gold:#C9A24B;
+    --rose:#C4767A;
+    --line: rgba(43,35,32,0.14);
+    --shadow: rgba(43,35,32,0.14);
+  }
+  *{ box-sizing:border-box; }
+  html,body{ height:100%; }
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 500px at 10% -10%, rgba(124,139,111,0.10), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(201,162,75,0.12), transparent 55%),
+      var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100%;
+  }
+  .wrap{ max-width:1080px; margin:0 auto; padding:36px 20px 80px; }
+  h1,h2,h3{ font-family:'Fraunces', serif; margin:0; }
+  .display{ font-style:italic; font-weight:600; letter-spacing:-0.01em; }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--sage); font-weight:500;
+  }
+  a{ color:inherit; }
+  button{ font-family:inherit; }
+  ::selection{ background: var(--gold); color:var(--paper); }
+
+  /* focus */
+  button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible{
+    outline:3px solid var(--gold); outline-offset:2px; border-radius:4px;
+  }
+
+  @media (prefers-reduced-motion: no-preference){
+    .tag-card{ transition: transform .25s ease, box-shadow .25s ease; }
+    .btn{ transition: transform .15s ease, background .15s ease, border-color .15s ease; }
+    .fade-in{ animation: fadeIn .4s ease both; }
+  }
+  @keyframes fadeIn{ from{ opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;} }
+
+  /* buttons */
+  .btn{
+    font-weight:600; font-size:15px; padding:13px 24px; border-radius:999px;
+    border:2px solid var(--plum); cursor:pointer; background:transparent; color:var(--plum);
+  }
+  .btn-primary{ background:var(--plum); color:var(--paper); }
+  .btn-primary:hover{ background:var(--plum-light); border-color:var(--plum-light); }
+  .btn-outline:hover{ background:rgba(74,37,69,0.06); }
+  .btn-sm{ padding:8px 16px; font-size:13px; border-width:1.5px; }
+  .btn-ghost{ border-color:transparent; color:var(--ink-soft); padding:8px 10px; }
+  .btn-ghost:hover{ color:var(--plum); }
+  .btn[disabled]{ opacity:.5; cursor:not-allowed; }
+  .btn-rose{ border-color:var(--rose); color:var(--rose); }
+  .btn-rose:hover{ background:rgba(196,118,122,0.08); }
+
+  input[type=text], input[type=url], input[type=number], textarea{
+    width:100%; font-family:'IBM Plex Sans'; font-size:15px; color:var(--ink);
+    background:var(--paper-card); border:1.5px solid var(--line); border-radius:10px;
+    padding:11px 14px; resize:vertical;
+  }
+  label{ display:block; font-size:13px; font-weight:600; color:var(--ink-soft); margin:0 0 6px; }
+  .field{ margin-bottom:16px; }
+  .hint{ font-size:12px; color:var(--ink-soft); margin-top:5px; }
+  .error-text{ color:var(--rose); font-size:13px; font-weight:600; margin-top:8px; }
+
+  .code-chip{
+    font-family:'IBM Plex Mono', monospace; font-weight:500; letter-spacing:.06em;
+    background:var(--paper-card); border:1.5px dashed var(--line); border-radius:9px;
+    padding:8px 12px; display:inline-flex; align-items:center; gap:10px; font-size:14px;
+  }
+
+  /* ---------- landing ---------- */
+  .hero{ text-align:center; padding:30px 0 10px; }
+  .hero .ribbon{ margin:0 auto 6px; display:block; }
+  .hero h1{ font-size:clamp(34px,5vw,52px); color:var(--plum); }
+  .hero p{ color:var(--ink-soft); font-size:16px; max-width:480px; margin:14px auto 0; }
+
+  .choice-grid{ display:grid; grid-template-columns:1fr 1fr; gap:26px; max-width:720px; margin:44px auto 0; }
+  @media (max-width:560px){ .choice-grid{ grid-template-columns:1fr; } }
+
+  .choice-card{
+    text-align:left; cursor:pointer; border:none; background:var(--paper-card);
+    padding:26px 24px 22px 40px; border-radius:2px;
+    clip-path: polygon(26px 0, 100% 0, 100% 100%, 26px 100%, 0 50%);
+    box-shadow:0 8px 22px var(--shadow); position:relative;
+    transform:rotate(var(--rot,-1.2deg));
+  }
+  .choice-card:nth-child(2){ --rot:1.2deg; }
+  .choice-card:hover{ transform:rotate(0deg) translateY(-4px); box-shadow:0 14px 30px var(--shadow); }
+  .choice-card .icon{ font-size:26px; }
+  .choice-card h3{ font-size:20px; font-style:italic; color:var(--plum); margin:10px 0 6px; }
+  .choice-card p{ font-size:13.5px; color:var(--ink-soft); margin:0; line-height:1.5; }
+
+  /* ---------- tag card signature element ---------- */
+  .tag-card{
+    position:relative; background:var(--paper-card);
+    padding:26px 20px 20px 38px;
+    clip-path: polygon(26px 0, 100% 0, 100% 100%, 26px 100%, 0 50%);
+    box-shadow:0 6px 16px var(--shadow);
+    transform:rotate(var(--rot,0deg));
+  }
+  .tag-card:hover{ transform:rotate(0deg) translateY(-4px); box-shadow:0 14px 28px var(--shadow); }
+  .tag-card::before{
+    content:""; position:absolute; left:5px; top:-9px; width:15px; height:15px;
+    border:3px solid var(--gold); border-bottom-color:transparent; border-radius:50%;
+    transform:rotate(205deg); opacity:.9;
+  }
+  .tag-hole{
+    position:absolute; left:9px; top:34px; width:13px; height:13px; border-radius:50%;
+    background:var(--paper); border:2px solid var(--gold);
+  }
+  .tag-thumb{
+    width:100%; height:130px; object-fit:cover; border-radius:8px; margin-bottom:12px;
+    background:linear-gradient(135deg, rgba(124,139,111,.18), rgba(201,162,75,.18));
+  }
+  .tag-thumb-placeholder{
+    width:100%; height:90px; border-radius:8px; margin-bottom:12px;
+    display:flex; align-items:center; justify-content:center; font-size:30px;
+    background:linear-gradient(135deg, rgba(124,139,111,.16), rgba(201,162,75,.16));
+  }
+  .tag-title{ font-size:19px; font-style:italic; font-weight:600; color:var(--plum); line-height:1.25; margin-bottom:6px; }
+  .tag-desc{ font-size:13.5px; color:var(--ink-soft); line-height:1.5; margin-bottom:10px; }
+  .tag-meta{ display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .tag-price{ font-family:'IBM Plex Mono'; font-size:13px; background:rgba(124,139,111,.16); color:#4b5540; padding:4px 10px; border-radius:6px; }
+  .tag-stars{ color:var(--gold); font-size:13px; letter-spacing:1px; }
+  .tag-link{ font-size:12.5px; font-weight:600; color:var(--sage); text-decoration:none; }
+  .tag-link:hover{ text-decoration:underline; }
+  .tag-actions{ position:absolute; top:10px; right:10px; display:flex; gap:4px; opacity:0; transition:opacity .15s; }
+  .tag-card:hover .tag-actions{ opacity:1; }
+  .tag-actions button{ background:var(--paper); border:1px solid var(--line); border-radius:7px; width:28px; height:28px; cursor:pointer; font-size:13px; }
+  .tag-actions button:hover{ border-color:var(--plum); }
+
+  .tag-add{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+    min-height:170px; cursor:pointer; background:transparent; border:2px dashed var(--line);
+    color:var(--ink-soft); font-weight:600; font-size:14px;
+  }
+  .tag-add:hover{ border-color:var(--gold); color:var(--plum); }
+  .tag-add .plus{ font-size:26px; color:var(--gold); }
+
+  .reserve-btn{
+    width:100%; margin-top:10px; padding:10px 12px; border-radius:8px; border:1.5px solid var(--rose);
+    background:rgba(196,118,122,.08); color:var(--rose); font-weight:600; font-size:13.5px; cursor:pointer;
+  }
+  .reserve-btn:hover{ background:rgba(196,118,122,.15); }
+  .reserved-box{ margin-top:10px; padding:10px 12px; border-radius:8px; background:rgba(124,139,111,.14); font-size:13px; }
+  .reserved-box b{ color:#4b5540; }
+  .reserved-box .undo{ display:block; margin-top:6px; font-size:12px; color:var(--ink-soft); background:none; border:none; cursor:pointer; text-decoration:underline; padding:0; }
+  .reserve-form{ margin-top:10px; display:flex; flex-direction:column; gap:8px; }
+  .reserve-form input{ padding:8px 10px; font-size:13px; }
+  .reserve-form .row{ display:flex; gap:8px; }
+
+  /* ---------- grid ---------- */
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:40px 22px; padding:10px 6px 40px; }
+  @media (max-width:480px){ .grid{ grid-template-columns:1fr; gap:34px; } }
+
+  /* ---------- header of dashboards ---------- */
+  .dash-header{ display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap; padding-top:6px; }
+  .dash-header h1{ font-size:clamp(28px,4vw,38px); color:var(--plum); }
+  .dash-header .sub{ color:var(--ink-soft); font-size:14px; margin-top:6px; max-width:460px; }
+  .dash-top-actions{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .back-link{ font-size:13px; color:var(--ink-soft); background:none; border:none; cursor:pointer; padding:0 0 14px; text-decoration:underline; }
+  .back-link:hover{ color:var(--plum); }
+
+  /* ---------- forms / cards ---------- */
+  .panel{
+    max-width:460px; margin:36px auto 0; background:var(--paper-card); border-radius:16px;
+    padding:30px 28px; box-shadow:0 8px 24px var(--shadow); border:1px solid var(--line);
+  }
+  .panel h2{ font-size:24px; font-style:italic; color:var(--plum); margin-bottom:18px; }
+  .mode-toggle{ display:flex; gap:6px; background:var(--paper); border-radius:999px; padding:4px; margin-bottom:20px; }
+  .mode-toggle button{ flex:1; border:none; background:none; padding:9px 8px; border-radius:999px; font-size:13px; font-weight:600; color:var(--ink-soft); cursor:pointer; }
+  .mode-toggle button.active{ background:var(--plum); color:var(--paper); }
+
+  .stars-input{ display:flex; gap:6px; }
+  .stars-input button{ background:none; border:none; font-size:22px; color:var(--line); cursor:pointer; padding:0; }
+  .stars-input button.on{ color:var(--gold); }
+
+  /* ---------- modal ---------- */
+  .modal-overlay{ position:fixed; inset:0; background:rgba(43,35,32,.42); display:flex; align-items:center; justify-content:center; padding:20px; z-index:50; }
+  .modal{ background:var(--paper-card); border-radius:16px; max-width:480px; width:100%; padding:28px 26px; box-shadow:0 20px 50px rgba(0,0,0,.25); max-height:88vh; overflow:auto; }
+  .modal h2{ font-size:22px; font-style:italic; color:var(--plum); margin-bottom:16px; }
+  .modal-actions{ display:flex; justify-content:flex-end; gap:10px; margin-top:8px; }
+
+  .alert{ border-radius:12px; padding:14px 16px; font-size:13.5px; line-height:1.5; margin-bottom:14px; }
+  .alert-rose{ background:rgba(196,118,122,.12); color:#7a3236; border:1px solid rgba(196,118,122,.3); }
+  .alert-sage{ background:rgba(124,139,111,.14); color:#41492f; border:1px solid rgba(124,139,111,.3); }
+
+  .empty-state{ text-align:center; padding:50px 20px; color:var(--ink-soft); }
+  .empty-state .display{ font-size:20px; color:var(--plum); display:block; margin-bottom:8px; }
+
+  .footer-note{ text-align:center; color:var(--ink-soft); font-size:12px; margin-top:50px; opacity:.8; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- utils ---------------- */
+  function esc(str){
+    return String(str ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+  function uid(){ return 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+  function safeUrl(u){
+    if(!u) return '';
+    let s = u.trim();
+    if(!s) return '';
+    if(!/^https?:\/\//i.test(s)) s = 'https://' + s;
+    try{
+      const url = new URL(s);
+      if(url.protocol === 'http:' || url.protocol === 'https:') return url.href;
+    }catch(e){}
+    return '';
+  }
+  const OWNER_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  function genOwnerCode(len){
+    len = len || 10; let s = '';
+    for(let i=0;i<len;i++) s += OWNER_CHARS[Math.floor(Math.random()*OWNER_CHARS.length)];
+    return s;
+  }
+  const GIFT_WORDS = ['БАНТ','ЛЕНТА','ИСКРА','ЗВЕЗДА','СВЕЧА','ФЕЯ','ОГОНЁК','СЮРПРИЗ','ПОДАРОК','УЛЫБКА','ЛАНДЫШ','ЖЕМЧУГ','КОМЕТА','ФАНТИК'];
+  function genGuestCode(){
+    const w = GIFT_WORDS[Math.floor(Math.random()*GIFT_WORDS.length)];
+    const n = Math.floor(100 + Math.random()*900);
+    return w + '-' + n;
+  }
+  function hashRot(id){
+    let h = 0;
+    for(const c of String(id)) h = (h*31 + c.charCodeAt(0)) >>> 0;
+    const arr = [-3,-2,-1.4,-0.7,0.6,1.3,2,2.6];
+    return arr[h % arr.length];
+  }
+  async function copyText(text, btn){
+    try{
+      await navigator.clipboard.writeText(text);
+    }catch(e){
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); }catch(e2){}
+      document.body.removeChild(ta);
+    }
+    if(btn){ const old = btn.textContent; btn.textContent = 'Скопировано ✓'; setTimeout(()=>{ btn.textContent = old; }, 1500); }
+  }
+
+  /* ---------------- storage layer (Supabase) ---------------- */
+  // Заполните эти два значения данными вашего проекта Supabase (см. инструкцию):
+  const SUPABASE_URL = 'https://ouyfcsaxavvohnbrxbzg.supabase.co/rest/v1/';
+  const SUPABASE_ANON_KEY = 'sb_publishable_j6VwfG-f2cxjM9Xu1N1LFg_vjbYwavJ';
+
+  const CONFIG_MISSING = SUPABASE_URL.indexOf('http') !== 0 || !SUPABASE_ANON_KEY || SUPABASE_ANON_KEY.indexOf('ВАШ_') === 0;
+  const sb = CONFIG_MISSING ? null : window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  function metaFromRow(row){
+    if(!row) return null;
+    return { title: row.title, ownerName: row.owner_name, guestCode: row.guest_code, createdAt: row.created_at };
+  }
+
+  const store = {
+    async getItems(ownerCode){
+      try{
+        const { data } = await sb.from('wishlists').select('items').eq('owner_code', ownerCode).maybeSingle();
+        return data ? (data.items || []) : [];
+      }catch(e){ return []; }
+    },
+    async setItems(ownerCode, items){
+      try{ await sb.from('wishlists').update({ items }).eq('owner_code', ownerCode); return true; }
+      catch(e){ return false; }
+    },
+    async getMeta(ownerCode){
+      try{
+        const { data } = await sb.from('wishlists').select('title, owner_name, guest_code, created_at').eq('owner_code', ownerCode).maybeSingle();
+        return metaFromRow(data);
+      }catch(e){ return null; }
+    },
+    async setMeta(ownerCode, meta){
+      try{
+        await sb.from('wishlists').upsert({
+          owner_code: ownerCode,
+          title: meta.title || '',
+          owner_name: meta.ownerName || '',
+          guest_code: meta.guestCode,
+          items: [],
+          reservations: {}
+        }, { onConflict: 'owner_code', ignoreDuplicates: true });
+        return true;
+      }catch(e){ return false; }
+    },
+    async getReservations(ownerCode){
+      try{
+        const { data } = await sb.from('wishlists').select('reservations').eq('owner_code', ownerCode).maybeSingle();
+        return data ? (data.reservations || {}) : {};
+      }catch(e){ return {}; }
+    },
+    async setReservations(ownerCode, obj){
+      try{ await sb.from('wishlists').update({ reservations: obj }).eq('owner_code', ownerCode); return true; }
+      catch(e){ return false; }
+    },
+    async setGuestMap(guestCode, ownerCode){
+      // Гостевой код уже сохранён вместе со списком в setMeta — здесь ничего делать не нужно.
+      return true;
+    },
+    async resolveGuestCode(guestCode){
+      try{
+        const { data } = await sb.from('wishlists').select('owner_code').eq('guest_code', guestCode).maybeSingle();
+        return data ? { ownerCode: data.owner_code } : null;
+      }catch(e){ return null; }
+    }
+  };
+
+  /* ---------------- app state ---------------- */
+  const root = document.getElementById('root');
+  let S = {
+    view: 'landing',            // landing | create | enter | ownerDash | guestDash
+    enterMode: 'guest',         // guest | owner
+    error: '',
+    busy: false,
+    ownerCode: null,
+    guestCode: null,
+    title: '',
+    ownerName: '',
+    items: [],
+    reservations: null,         // only populated in guest view
+    modal: null,                // {type:'item', editingId} | {type:'success', ownerCode, guestCode, title}
+    reservingId: null,
+    reserveNameDraft: '',
+    formStars: 0,
+    formError: '',
+    modalPhotoData: ''          // base64 (or external URL for preset items) of the photo currently in the add/edit modal
+  };
+
+  /* ---------------- photo compression ---------------- */
+  function compressImage(file){
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 640;
+          let w = img.width, h = img.height;
+          if (w > h) { if (w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; } }
+          else { if (h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; } }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', 0.62));
+        };
+        img.onerror = reject;
+        img.src = e.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+  function imgSrc(value){
+    if(!value) return '';
+    if(value.startsWith('data:image')) return value;
+    return safeUrl(value);
+  }
+  function renderPhotoPreview(data){
+    if(data){
+      return `<div style="position:relative; display:inline-block;">
+        <img src="${esc(data)}" style="width:120px;height:90px;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block;">
+        <button type="button" id="clear-photo-btn" style="position:absolute;top:-8px;right:-8px;background:var(--rose);color:#fff;border:none;border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:12px;line-height:1;">✕</button>
+      </div>`;
+    }
+    return `<div style="width:120px;height:90px;border-radius:8px;background:var(--paper);border:1.5px dashed var(--line);display:flex;align-items:center;justify-content:center;font-size:24px;">🖼️</div>`;
+  }
+
+  /* ---------------- preset seed data: «День рождения Дениски» ---------------- */
+  const PRESET_OWNER_CODE = 'ALENADENISKA01';
+  const PRESET_GUEST_CODE = 'ДЕНИСКА-100';
+  const PRESET_TITLE = 'День рождения Дениски';
+  const PRESET_OWNER_NAME = 'Алёна';
+
+  function ozonItem(id, code, n){
+    return { id, title: 'Товар с Ozon №'+n+' (уточните название и цену)', description:'', link:'https://ozon.ru/t/'+code, image:'', price:'', priority:2, createdAt: Date.now() };
+  }
+  function wbItem(id, url, n){
+    return { id, title: 'Товар с Wildberries №'+n+' (уточните название и цену)', description:'', link:url, image:'', price:'', priority:2, createdAt: Date.now() };
+  }
+  function presetItemsSeed(){
+    const items = [];
+    items.push({ id:'preset-dm-1', title:'Конструктор Attivio «Вертолёт и мотоцикл»', description:'', link:'https://www.detmir.ru/product/index/id/6555695/', image:'https://catalog-cdn.detmir.st/media/0fkQ0hjy-QJRbcy55i8Z4HbvtNI9drEFs8bQn27fetQ=.webp?preset=site_product_gallery_r450', price:'600 ₽', priority:2, createdAt: Date.now() });
+    items.push({ id:'preset-dm-2', title:'Конструктор BabyGo «Лев»', description:'', link:'https://www.detmir.ru/product/index/id/6261288/', image:'https://catalog-cdn.detmir.st/media/FBI1bBrbfmb_zGZi5Nh6x7iywBkpQpzSXUzSjnDqoyY=.webp?preset=site_product_gallery_r450', price:'200 ₽', priority:2, createdAt: Date.now() });
+    items.push({ id:'preset-dm-3', title:'Конструктор BabyGo «Тигр»', description:'', link:'https://www.detmir.ru/product/index/id/6261289/', image:'https://catalog-cdn.detmir.st/media/4E_fvJqvqjQdM0udlZZXt6X7dLmQF-7Kh0mDK5P9BiM=.webp?preset=site_product_gallery_r450', price:'200 ₽', priority:2, createdAt: Date.now() });
+
+    const ozonCodes = ['91d4ZNd','LnqJBsF','OL8XCD2','VaXEZnf','zMHYaMk','jQRMU3S','JmbvFfO','c0Ndhkj','28pIfLZ','3hrq5mU','Qi9tnjA','jQRMHFe','AFvle2M','hol4T3A','3hrqgBV','hol4Znc','7WhnT3D','C6tmcrd'];
+    ozonCodes.forEach((code,i) => items.push(ozonItem('preset-ozon-'+i, code, i+1)));
+
+    const wbUrls = [
+      'https://www.wildberries.ru/catalog/314312512/detail.aspx?size=474600978',
+      'https://www.wildberries.ru/catalog/200049982/detail.aspx?size=323501567',
+      'https://www.wildberries.ru/catalog/63649173/detail.aspx?size=111895578',
+      'https://www.wildberries.ru/catalog/72994660/detail.aspx?size=123863051',
+      'https://www.wildberries.ru/catalog/150296983/detail.aspx?size=252015165',
+      'https://www.wildberries.ru/catalog/489860532/detail.aspx?size=682524786'
+    ];
+    wbUrls.forEach((url,i) => items.push(wbItem('preset-wb-'+i, url, i+1)));
+    return items;
+  }
+  async function openPreset(){
+    setState({ busy:true });
+    let meta = await store.getMeta(PRESET_OWNER_CODE);
+    if(!meta){
+      meta = { title: PRESET_TITLE, ownerName: PRESET_OWNER_NAME, guestCode: PRESET_GUEST_CODE, createdAt: Date.now() };
+      await store.setMeta(PRESET_OWNER_CODE, meta);
+      await store.setItems(PRESET_OWNER_CODE, presetItemsSeed());
+      await store.setGuestMap(PRESET_GUEST_CODE, PRESET_OWNER_CODE);
+    }
+    const items = await store.getItems(PRESET_OWNER_CODE);
+    setState({ busy:false, view:'ownerDash', ownerCode:PRESET_OWNER_CODE, guestCode: meta.guestCode, title: meta.title, ownerName: meta.ownerName, items });
+  }
+
+  function setState(patch){ Object.assign(S, patch); render(); }
+
+  /* ---------------- icons ---------------- */
+  const RIBBON_SVG = `<svg class="ribbon" width="54" height="46" viewBox="0 0 54 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M27 14 C18 2, 4 4, 8 16 C11 25, 22 22, 27 14Z" fill="#C4767A" opacity="0.85"/>
+    <path d="M27 14 C36 2, 50 4, 46 16 C43 25, 32 22, 27 14Z" fill="#7C8B6F" opacity="0.85"/>
+    <circle cx="27" cy="15" r="5" fill="#C9A24B"/>
+    <path d="M27 19 L21 44 M27 19 L33 44" stroke="#4A2545" stroke-width="2.4" stroke-linecap="round"/>
+  </svg>`;
+
+  /* ---------------- render dispatcher ---------------- */
+  function render(){
+    if(CONFIG_MISSING) return root.innerHTML = tplSetupNeeded();
+    if(S.view === 'landing') return root.innerHTML = tplLanding();
+    if(S.view === 'create')  return root.innerHTML = tplCreate();
+    if(S.view === 'enter')   return root.innerHTML = tplEnter();
+    if(S.view === 'ownerDash') { root.innerHTML = tplOwnerDash(); return afterOwnerRender(); }
+    if(S.view === 'guestDash') { root.innerHTML = tplGuestDash(); return afterGuestRender(); }
+  }
+  function tplSetupNeeded(){
+    return `
+    <div class="wrap fade-in">
+      <div class="panel" style="margin-top:60px;">
+        <h2>Нужна небольшая настройка 🔧</h2>
+        <p style="color:var(--ink-soft); font-size:14px; line-height:1.6;">
+          Это самостоятельная версия «Списка желаний» — она хранит данные в вашей бесплатной базе Supabase,
+          а не внутри Claude. Прежде чем открывать её для семьи, впишите в файл wishlist-standalone.html
+          два значения из вашего проекта Supabase: <b>SUPABASE_URL</b> и <b>SUPABASE_ANON_KEY</b>
+          (найдите строки <code>const SUPABASE_URL</code> и <code>const SUPABASE_ANON_KEY</code> в начале
+          скрипта и замените заглушки на свои).
+        </p>
+        <p style="color:var(--ink-soft); font-size:14px; margin-top:10px;">
+          Подробный пошаговый гайд — в приложенной инструкции (Word).
+        </p>
+      </div>
+    </div>`;
+  }
+  function afterOwnerRender(){
+    if(S.modal) mountModal();
+  }
+  function afterGuestRender(){
+    if(S.modal) mountModal();
+  }
+
+  /* ---------------- templates ---------------- */
+  function tplLanding(){
+    return `
+    <div class="wrap fade-in">
+      <div class="hero">
+        ${RIBBON_SVG}
+        <h1 class="display">Список желаний</h1>
+        <p>Соберите вещи, о которых мечтаете — и близкие точно будут знать, что подарить. Без дублей и неловких вопросов.</p>
+      </div>
+      <div class="choice-grid">
+        <button class="choice-card" data-action="go-create">
+          <div class="icon">🎁</div>
+          <h3>Создать список</h3>
+          <p>Заведите свой список желаний и поделитесь ссылкой-кодом с семьёй и друзьями.</p>
+        </button>
+        <button class="choice-card" data-action="go-enter">
+          <div class="icon">🔑</div>
+          <h3>У меня есть код</h3>
+          <p>Откройте чужой список по коду — посмотреть желания или забронировать подарок.</p>
+        </button>
+      </div>
+      <p class="footer-note">Забронированные подарки видят только те, у кого гостевой код — автор списка их не видит. 🤫</p>
+      <p class="footer-note">Или <button class="btn-ghost" style="text-decoration:underline; font-weight:600; cursor:pointer;" data-action="open-preset">открыть готовый список «День рождения Дениски»</button></p>
+    </div>`;
+  }
+
+  function tplCreate(){
+    return `
+    <div class="wrap fade-in">
+      <button class="back-link" data-action="go-landing">⟵ Назад</button>
+      <div class="panel">
+        <h2>Новый список желаний</h2>
+        <div class="field">
+          <label for="f-title">Название списка</label>
+          <input type="text" id="f-title" placeholder="Например: День рождения Ани" value="${esc(S.title)}">
+        </div>
+        <div class="field">
+          <label for="f-name">Ваше имя (необязательно)</label>
+          <input type="text" id="f-name" placeholder="Аня" value="${esc(S.ownerName)}">
+          <div class="hint">Покажем гостям, чей это список.</div>
+        </div>
+        ${S.formError ? `<div class="error-text">${esc(S.formError)}</div>` : ''}
+        <div class="modal-actions" style="justify-content:flex-start; margin-top:20px;">
+          <button class="btn btn-primary" data-action="submit-create" ${S.busy?'disabled':''}>${S.busy ? 'Создаём…' : 'Создать список'}</button>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function tplEnter(){
+    return `
+    <div class="wrap fade-in">
+      <button class="back-link" data-action="go-landing">⟵ Назад</button>
+      <div class="panel">
+        <h2>Открыть список по коду</h2>
+        <div class="mode-toggle">
+          <button class="${S.enterMode==='guest'?'active':''}" data-action="mode-guest" type="button">Гостевой код (дарю подарок)</button>
+          <button class="${S.enterMode==='owner'?'active':''}" data-action="mode-owner" type="button">Код владельца</button>
+        </div>
+        <div class="field">
+          <label for="f-code">Код списка</label>
+          <input type="text" id="f-code" placeholder="${S.enterMode==='guest' ? 'например: БАНТ-482' : 'например: QK3M7XPT2R'}" style="text-transform:uppercase; letter-spacing:.05em;">
+        </div>
+        ${S.error ? `<div class="error-text">${esc(S.error)}</div>` : ''}
+        <div class="modal-actions" style="justify-content:flex-start; margin-top:20px;">
+          <button class="btn btn-primary" data-action="submit-enter" ${S.busy?'disabled':''}>${S.busy ? 'Открываем…' : 'Открыть список'}</button>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function tplOwnerDash(){
+    const items = S.items || [];
+    return `
+    <div class="wrap fade-in">
+      <button class="back-link" data-action="go-landing">⟵ Другой список</button>
+      <div class="dash-header">
+        <div>
+          <h1 class="display">${esc(S.title || 'Список желаний')}</h1>
+          <div class="sub">${S.ownerName ? esc(S.ownerName)+' · ' : ''}${items.length} ${wordItems(items.length)}. Бронирования гостей вам не показываются — сюрприз останется сюрпризом.</div>
+        </div>
+        <div class="dash-top-actions">
+          <button class="btn btn-outline btn-sm" data-action="reveal-codes">Коды доступа</button>
+        </div>
+      </div>
+      <div class="grid">
+        <button class="tag-card tag-add" data-action="open-add-item" style="--rot:-0.6deg">
+          <span class="plus">＋</span>
+          <span>Добавить желание</span>
+        </button>
+        ${items.map(renderOwnerCard).join('')}
+      </div>
+      <p class="footer-note">Код гостей: <b>${esc(S.guestCode || '—')}</b> — отправьте его тем, кто дарит подарки.</p>
+    </div>`;
+  }
+
+  function renderOwnerCard(item){
+    const rot = hashRot(item.id);
+    const img = imgSrc(item.image);
+    const link = safeUrl(item.link);
+    return `
+    <div class="tag-card" style="--rot:${rot}deg" data-id="${esc(item.id)}">
+      <div class="tag-hole"></div>
+      <div class="tag-actions">
+        <button data-action="edit-item" data-id="${esc(item.id)}" title="Изменить">✎</button>
+        <button data-action="delete-item" data-id="${esc(item.id)}" title="Удалить">✕</button>
+      </div>
+      ${img ? `<img class="tag-thumb" src="${esc(img)}" alt="" onerror="this.style.display='none'">` : `<div class="tag-thumb-placeholder">🎀</div>`}
+      <div class="tag-title">${esc(item.title)}</div>
+      ${item.description ? `<div class="tag-desc">${esc(item.description)}</div>` : ''}
+      <div class="tag-meta">
+        ${item.priority ? `<span class="tag-stars">${'★'.repeat(item.priority)}${'☆'.repeat(3-item.priority)}</span>` : ''}
+        ${item.price ? `<span class="tag-price">${esc(item.price)}</span>` : ''}
+      </div>
+      ${link ? `<div style="margin-top:8px;"><a class="tag-link" href="${esc(link)}" target="_blank" rel="noopener">Открыть ссылку ↗</a></div>` : ''}
+    </div>`;
+  }
+
+  function tplGuestDash(){
+    const items = S.items || [];
+    const res = S.reservations || {};
+    return `
+    <div class="wrap fade-in">
+      <button class="back-link" data-action="go-landing">⟵ Другой список</button>
+      <div class="dash-header">
+        <div>
+          <h1 class="display">${esc(S.title || 'Список желаний')}</h1>
+          <div class="sub">${S.ownerName ? esc(S.ownerName)+' ' : 'Автор списка '}не увидит, кто и что бронирует — отмечайте смело. 🤫</div>
+        </div>
+      </div>
+      ${items.length === 0 ? `
+        <div class="empty-state">
+          <span class="display">Список пока пуст</span>
+          Загляните позже — автор ещё наполняет его желаниями.
+        </div>` : `
+      <div class="grid">
+        ${items.map(it => renderGuestCard(it, res[it.id])).join('')}
+      </div>`}
+    </div>`;
+  }
+
+  function renderGuestCard(item, reservation){
+    const rot = hashRot(item.id);
+    const img = imgSrc(item.image);
+    const link = safeUrl(item.link);
+    const isReserving = S.reservingId === item.id;
+    let reserveBlock;
+    if(isReserving){
+      reserveBlock = `
+        <div class="reserve-form">
+          <input type="text" id="reserve-name-${esc(item.id)}" placeholder="Ваше имя (необязательно)" value="${esc(S.reserveNameDraft)}">
+          <div class="row">
+            <button class="btn btn-primary btn-sm" style="flex:1" data-action="reserve-confirm" data-id="${esc(item.id)}">Подтвердить</button>
+            <button class="btn btn-outline btn-sm" data-action="reserve-cancel">Отмена</button>
+          </div>
+        </div>`;
+    } else if(reservation){
+      reserveBlock = `
+        <div class="reserved-box">
+          🎀 <b>${reservation.name ? esc(reservation.name)+' уже дарит это' : 'Уже забронировано'}</b>
+          <button class="undo" data-action="unreserve" data-id="${esc(item.id)}">Отменить бронь</button>
+        </div>`;
+    } else {
+      reserveBlock = `<button class="reserve-btn" data-action="reserve-start" data-id="${esc(item.id)}">🎀 Я дарю это</button>`;
+    }
+    return `
+    <div class="tag-card" style="--rot:${rot}deg" data-id="${esc(item.id)}">
+      <div class="tag-hole"></div>
+      ${img ? `<img class="tag-thumb" src="${esc(img)}" alt="" onerror="this.style.display='none'">` : `<div class="tag-thumb-placeholder">🎁</div>`}
+      <div class="tag-title">${esc(item.title)}</div>
+      ${item.description ? `<div class="tag-desc">${esc(item.description)}</div>` : ''}
+      <div class="tag-meta">
+        ${item.priority ? `<span class="tag-stars">${'★'.repeat(item.priority)}${'☆'.repeat(3-item.priority)}</span>` : ''}
+        ${item.price ? `<span class="tag-price">${esc(item.price)}</span>` : ''}
+      </div>
+      ${link ? `<div style="margin-top:8px;"><a class="tag-link" href="${esc(link)}" target="_blank" rel="noopener">Открыть ссылку ↗</a></div>` : ''}
+      ${reserveBlock}
+    </div>`;
+  }
+
+  function wordItems(n){
+    const mod10 = n % 10, mod100 = n % 100;
+    if(mod10===1 && mod100!==11) return 'желание';
+    if([2,3,4].includes(mod10) && ![12,13,14].includes(mod100)) return 'желания';
+    return 'желаний';
+  }
+
+  /* ---------------- modal templates ---------------- */
+  function mountModal(){
+    const overlay = document.createElement('div');
+    overlay.className = 'modal-overlay';
+    overlay.setAttribute('data-overlay','1');
+    if(S.modal.type === 'item'){
+      const editing = S.modal.editingId ? S.items.find(i=>i.id===S.modal.editingId) : null;
+      overlay.innerHTML = `
+        <div class="modal" role="dialog" aria-modal="true">
+          <h2>${editing ? 'Изменить желание' : 'Новое желание'}</h2>
+          <div class="field">
+            <label for="m-title">Что хотите получить</label>
+            <input type="text" id="m-title" placeholder="Например: Наушники Sony WH-1000XM5" value="${esc(editing?.title || '')}">
+          </div>
+          <div class="field">
+            <label for="m-desc">Подробности (необязательно)</label>
+            <textarea id="m-desc" rows="2" placeholder="Цвет, размер, модель...">${esc(editing?.description || '')}</textarea>
+          </div>
+          <div class="field">
+            <label for="m-link">Ссылка на товар (необязательно)</label>
+            <input type="text" id="m-link" placeholder="ozon.ru/..." value="${esc(editing?.link || '')}">
+          </div>
+          <div class="field">
+            <label>Фото (необязательно)</label>
+            <div id="photo-preview-wrap">${renderPhotoPreview(S.modalPhotoData)}</div>
+            <input type="file" id="m-photo-file" accept="image/*" style="margin-top:8px;">
+            <div class="hint">Загрузите фото товара — оно будет автоматически уменьшено.</div>
+          </div>
+          <div class="field">
+            <label for="m-price">Цена (необязательно)</label>
+            <input type="text" id="m-price" placeholder="например: 12 990 ₽" value="${esc(editing?.price || '')}">
+          </div>
+          <div class="field">
+            <label>Уровень желанности (необязательно)</label>
+            <div class="stars-input" id="m-stars">
+              ${[1,2,3].map(n => `<button type="button" data-star="${n}" class="${n<=S.formStars?'on':''}">★</button>`).join('')}
+            </div>
+            <div class="hint">Необязательно. Чтобы убрать оценку, нажмите ещё раз на уже выбранную звезду.</div>
+          </div>
+          ${S.formError ? `<div class="error-text">${esc(S.formError)}</div>` : ''}
+          <div class="modal-actions">
+            <button class="btn btn-outline btn-sm" data-action="close-modal">Отмена</button>
+            <button class="btn btn-primary btn-sm" data-action="submit-item" data-id="${editing ? esc(editing.id) : ''}">${editing ? 'Сохранить' : 'Добавить'}</button>
+          </div>
+        </div>`;
+    } else if(S.modal.type === 'success'){
+      overlay.innerHTML = `
+        <div class="modal" role="dialog" aria-modal="true">
+          <h2>Список создан 🎉</h2>
+          <div class="alert alert-rose">
+            <b>Ваш код владельца</b> — сохраните его, чтобы вернуться к управлению списком. Никому не показывайте, особенно тем, кто планирует дарить подарки!
+          </div>
+          <div class="code-chip" style="width:100%; justify-content:space-between;">
+            <span>${esc(S.modal.ownerCode)}</span>
+            <button class="btn btn-ghost btn-sm" data-action="copy-code" data-code="${esc(S.modal.ownerCode)}">Копировать</button>
+          </div>
+          <div class="alert alert-sage" style="margin-top:16px;">
+            <b>Гостевой код</b> — отправьте его семье и друзьям. По нему они смогут смотреть список и бронировать подарки.
+          </div>
+          <div class="code-chip" style="width:100%; justify-content:space-between;">
+            <span>${esc(S.modal.guestCode)}</span>
+            <button class="btn btn-ghost btn-sm" data-action="copy-code" data-code="${esc(S.modal.guestCode)}">Копировать</button>
+          </div>
+          <div class="modal-actions" style="justify-content:flex-end; margin-top:20px;">
+            <button class="btn btn-primary" data-action="close-success">Перейти к списку →</button>
+          </div>
+        </div>`;
+    } else if(S.modal.type === 'codes'){
+      overlay.innerHTML = `
+        <div class="modal" role="dialog" aria-modal="true">
+          <h2>Коды доступа</h2>
+          <label>Код владельца (у вас)</label>
+          <div class="code-chip" style="width:100%; justify-content:space-between; margin-bottom:16px;">
+            <span>${esc(S.ownerCode)}</span>
+            <button class="btn btn-ghost btn-sm" data-action="copy-code" data-code="${esc(S.ownerCode)}">Копировать</button>
+          </div>
+          <label>Гостевой код (для друзей и семьи)</label>
+          <div class="code-chip" style="width:100%; justify-content:space-between;">
+            <span>${esc(S.guestCode)}</span>
+            <button class="btn btn-ghost btn-sm" data-action="copy-code" data-code="${esc(S.guestCode)}">Копировать</button>
+          </div>
+          <div class="modal-actions">
+            <button class="btn btn-outline btn-sm" data-action="close-modal">Закрыть</button>
+          </div>
+        </div>`;
+    }
+    root.appendChild(overlay);
+    overlay.addEventListener('click', (e)=>{ if(e.target === overlay) closeModal(); });
+    if(S.modal.type === 'item') wireItemModalPhoto(overlay);
+    const firstInput = overlay.querySelector('input, textarea');
+    if(firstInput) firstInput.focus();
+  }
+  function wireItemModalPhoto(overlay){
+    const wrap = overlay.querySelector('#photo-preview-wrap');
+    const fileInput = overlay.querySelector('#m-photo-file');
+    function refreshPreview(){
+      wrap.innerHTML = renderPhotoPreview(S.modalPhotoData);
+      const clearBtn = wrap.querySelector('#clear-photo-btn');
+      if(clearBtn) clearBtn.addEventListener('click', ()=>{ S.modalPhotoData = ''; refreshPreview(); });
+    }
+    refreshPreview();
+    fileInput.addEventListener('change', async ()=>{
+      const file = fileInput.files[0];
+      if(!file) return;
+      try{
+        const dataUrl = await compressImage(file);
+        S.modalPhotoData = dataUrl;
+        refreshPreview();
+      }catch(e){ /* ignore unreadable file */ }
+      fileInput.value = '';
+    });
+  }
+  function closeModal(){ setState({ modal:null, formError:'', formStars:0, modalPhotoData:'' }); }
+
+  /* ---------------- actions ---------------- */
+  async function handleCreate(){
+    const title = document.getElementById('f-title').value.trim();
+    const ownerName = document.getElementById('f-name').value.trim();
+    if(!title){ setState({ formError: 'Пожалуйста, дайте списку название.' }); return; }
+    setState({ busy:true, formError:'' });
+    const ownerCode = genOwnerCode();
+    let guestCode = genGuestCode();
+    // extremely unlikely collision guard
+    for(let i=0;i<3;i++){
+      const existing = await store.resolveGuestCode(guestCode);
+      if(!existing) break;
+      guestCode = genGuestCode();
+    }
+    await store.setMeta(ownerCode, { title, ownerName, guestCode, createdAt: Date.now() });
+    await store.setItems(ownerCode, []);
+    await store.setGuestMap(guestCode, ownerCode);
+    setState({
+      busy:false, ownerCode, guestCode, title, ownerName, items:[],
+      view:'ownerDash', modal:{ type:'success', ownerCode, guestCode, title }
+    });
+  }
+
+  async function handleEnter(){
+    const code = document.getElementById('f-code').value.trim().toUpperCase();
+    if(!code){ setState({ error:'Введите код.' }); return; }
+    setState({ busy:true, error:'' });
+    if(S.enterMode === 'owner'){
+      const meta = await store.getMeta(code);
+      if(!meta){ setState({ busy:false, error:'Код не найден. Проверьте, что ввели его без ошибок.' }); return; }
+      const items = await store.getItems(code);
+      setState({ busy:false, view:'ownerDash', ownerCode:code, guestCode: meta.guestCode, title: meta.title, ownerName: meta.ownerName, items });
+    } else {
+      const map = await store.resolveGuestCode(code);
+      if(!map){ setState({ busy:false, error:'Код не найден. Проверьте, что ввели его без ошибок.' }); return; }
+      const meta = await store.getMeta(map.ownerCode);
+      const items = await store.getItems(map.ownerCode);
+      const reservations = await store.getReservations(map.ownerCode);
+      setState({ busy:false, view:'guestDash', ownerCode:map.ownerCode, guestCode:code, title: meta?.title || '', ownerName: meta?.ownerName || '', items, reservations });
+    }
+  }
+
+  async function handleSubmitItem(editingId){
+    const title = document.getElementById('m-title').value.trim();
+    if(!title){ setState({ formError:'Дайте название желанию.' }); return; }
+    const description = document.getElementById('m-desc').value.trim();
+    const link = document.getElementById('m-link').value.trim();
+    const image = S.modalPhotoData || '';
+    const price = document.getElementById('m-price').value.trim();
+    const starsEl = document.getElementById('m-stars');
+    const priority = starsEl.querySelectorAll('button.on').length;
+
+    let items = S.items.slice();
+    if(editingId){
+      items = items.map(it => it.id===editingId ? {...it, title, description, link, image, price, priority} : it);
+    } else {
+      items.push({ id: uid(), title, description, link, image, price, priority, createdAt: Date.now() });
+    }
+    setState({ items, modal:null, formError:'', formStars:0, modalPhotoData:'' });
+    await store.setItems(S.ownerCode, items);
+  }
+
+  async function handleDeleteItem(id){
+    if(!confirm('Удалить это желание из списка?')) return;
+    const items = S.items.filter(it => it.id !== id);
+    setState({ items });
+    await store.setItems(S.ownerCode, items);
+  }
+
+  async function handleReserveConfirm(id){
+    const input = document.getElementById('reserve-name-'+id);
+    const name = input ? input.value.trim() : '';
+    const res = {...(S.reservations||{})};
+    res[id] = { name, reservedAt: Date.now() };
+    setState({ reservations: res, reservingId:null, reserveNameDraft:'' });
+    await store.setReservations(S.ownerCode, res);
+  }
+
+  async function handleUnreserve(id){
+    if(!confirm('Отменить бронирование этого подарка?')) return;
+    const res = {...(S.reservations||{})};
+    delete res[id];
+    setState({ reservations: res });
+    await store.setReservations(S.ownerCode, res);
+  }
+
+  /* ---------------- event delegation ---------------- */
+  root.addEventListener('click', async function(e){
+    const starBtn = e.target.closest('[data-star]');
+    if(starBtn){
+      const n = parseInt(starBtn.getAttribute('data-star'),10);
+      const container = starBtn.parentElement;
+      const newVal = (S.formStars === n) ? 0 : n;
+      [...container.children].forEach((b,idx)=> b.classList.toggle('on', idx < newVal));
+      S.formStars = newVal;
+      return;
+    }
+
+    const btn = e.target.closest('[data-action]');
+    if(!btn) return;
+    const action = btn.getAttribute('data-action');
+
+    if(action === 'go-create') return setState({ view:'create', formError:'' });
+    if(action === 'go-enter') return setState({ view:'enter', error:'' });
+    if(action === 'go-landing') return setState({ view:'landing', modal:null, error:'', formError:'' });
+    if(action === 'submit-create') return handleCreate();
+    if(action === 'mode-guest') return setState({ enterMode:'guest' });
+    if(action === 'mode-owner') return setState({ enterMode:'owner' });
+    if(action === 'submit-enter') return handleEnter();
+
+    if(action === 'open-preset') return openPreset();
+    if(action === 'open-add-item') return setState({ modal:{ type:'item', editingId:null }, formError:'', formStars:0, modalPhotoData:'' });
+    if(action === 'edit-item'){
+      const it = S.items.find(i => i.id === btn.getAttribute('data-id'));
+      return setState({ modal:{ type:'item', editingId: it ? it.id : null }, formError:'', formStars: it?.priority || 0, modalPhotoData: it?.image || '' });
+    }
+    if(action === 'delete-item') return handleDeleteItem(btn.getAttribute('data-id'));
+    if(action === 'submit-item') return handleSubmitItem(btn.getAttribute('data-id') || null);
+    if(action === 'close-modal') return closeModal();
+    if(action === 'close-success') return setState({ modal:null });
+    if(action === 'reveal-codes') return setState({ modal:{ type:'codes' } });
+
+    if(action === 'reserve-start') return setState({ reservingId: btn.getAttribute('data-id'), reserveNameDraft:'' });
+    if(action === 'reserve-cancel') return setState({ reservingId:null, reserveNameDraft:'' });
+    if(action === 'reserve-confirm') return handleReserveConfirm(btn.getAttribute('data-id'));
+    if(action === 'unreserve') return handleUnreserve(btn.getAttribute('data-id'));
+
+    if(action === 'copy-code') return copyText(btn.getAttribute('data-code'), btn);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
